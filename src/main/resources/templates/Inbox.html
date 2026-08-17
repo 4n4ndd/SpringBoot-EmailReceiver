@@ -13,13 +13,47 @@
 </head>
 <body>
 <h1 class="text-center">EMAIL RECIEVER</h1>
+<p th:if="${success}" th:text="${success}"></p>
+<p th:if="${failed}" th:text="${failed}"></p>
+<p th:if="${ErrorMessage}" th:text="${ErrorMessage}"></p>
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#exampleModal" data-bs-whatever="@mdo">Compose</button>
 
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">New message</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form th:action="@{/sendmail}" method="post">
+                    <div class="mb-3">
+                        <label for="recipient-name" class="col-form-label">To:</label>
+                        <input type="text" class="form-control" id="recipient-name" name="to">
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="col-form-label">Subject:</label>
+                        <textarea class="form-control" id="subject" name="subject"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message-text" class="col-form-label">Message:</label>
+                        <textarea class="form-control" id="message-text" name="message"></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Send</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
 <div class="d-flex align-items-start container">
     <div class="nav flex-column nav-pills me-3" id="v-pills-tab" role="tablist" aria-orientation="vertical">
         <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill" data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Inbox</button>
         <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Sent</button>
-
-
+        <button class="nav-link" id="v-pills-s-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Outbox</button>
+        <button class="nav-link" id="v-pills-profile-allmails" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">AllMails</button>
+        <button class="nav-link" id="v-pills-profile-trash" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Trash</button>
     </div>
     <div class="tab-content" id="v-pills-tabContent">
         <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab" tabindex="0">

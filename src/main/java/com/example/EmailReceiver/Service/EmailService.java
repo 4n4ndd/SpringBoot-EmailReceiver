@@ -13,11 +13,11 @@ import java.util.*;
 
 @Service
 public class EmailService {
-    @Value("${mail.username}")
+   @Value("${mail.username}")
     private String username;
 
-    @Value("${mail.password}")
-    private String password;
+   @Value("${mail.password}")
+   private String password;
     private List<Email> allEmails = new ArrayList<>();
     private int lastMessageCount = -1;
     private boolean initialFetch = false;
@@ -31,15 +31,19 @@ public class EmailService {
 
             Session session = Session.getInstance(props);
             Store store = session.getStore("imap");
-            store.connect(
-                    "imap.gmail.com", username, password
-            );
+            store.connect("imap.gmail.com", user, password);
 
             Folder inboxFolder = store.getFolder("INBOX");
             inboxFolder.open(Folder.READ_ONLY);
 
+
+
             Message[] allMails = inboxFolder.getMessages();
             System.out.println("Initial Fetch Total mails Count "+allMails.length);
+            Folder[] folders = store.getDefaultFolder().list("*");
+            for(Folder folder : folders){
+                System.out.println(folder.getFullName());
+            }
             for(Message message : allMails){
                 Email email = new Email();
                 email.setFrom(InternetAddress.toString(message.getFrom()));
@@ -78,6 +82,7 @@ public class EmailService {
 
             Folder inboxFolder = store.getFolder("INBOX");
             inboxFolder.open(Folder.READ_ONLY);
+
 
             int currentMailCount = inboxFolder.getMessageCount();
             if(currentMailCount>lastMessageCount){
